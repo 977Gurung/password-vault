@@ -1,0 +1,41 @@
+# === Restored / built binaries (recreate with the build scripts) ===
+# Third-party native libs (build/Restore-Dependencies.ps1)
+lib/
+build/.packages/
+# Compiled security core (build/Build-Core.ps1)
+bin/
+# .NET host build artifacts
+host/**/bin/
+host/**/obj/
+
+# === Build and test output ===
+out/
+TestRelease-report.txt
+*.trx
+testResults*.xml
+
+# === Local data when running in portable mode ===
+data/
+portable.flag
+
+# === Secrets and signing material (NEVER commit) ===
+# Code-signing certificates / keys
+*.pfx
+*.p12
+*.snk
+*.cer
+*.crt
+# Sealed-scripts blob + its key are produced at build time
+*.sealed
+# Any local environment overrides
+.env
+*.local
+
+# === Editor / OS noise ===
+.vs/
+.vscode/
+*.user
+*.suo
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+{
+  "comment": "Single source of product identity. Change these values to rebrand the app; the About dialog, the EXE's file properties, the installer entry and the code-signing certificate all read from here (via build/ReleaseTools.psm1 and Main.ps1). The version lives separately, in $script:AppVersion in src/Main.ps1.",
+  "productName": "Password Vault",
+  "shortName": "PasswordVault",
+  "author": "Yubaraj Gurung",
+  "company": "Yubaraj Gurung",
+  "copyright": "\u00A9 2026 Yubaraj Gurung",
+  "description": "Offline, encrypted password manager",
+  "repositoryUrl": "https://github.com/977Gurung/password-vault"
+}

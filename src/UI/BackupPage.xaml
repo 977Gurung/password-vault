@@ -1,0 +1,85 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Backup and restore page. Code-behind: src/UI/BackupPage.psm1. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*" MinWidth="320"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,14">
+            <TextBlock Text="Backup &amp; Restore" Style="{DynamicResource Text.PageTitle}"/>
+            <TextBlock Style="{DynamicResource Text.Body}" TextWrapping="Wrap"
+                       Text="Backups are encrypted files (.pvbak). Keep copies somewhere other than this PC, such as a USB drive. A backup is useless without its password, so make sure you'll remember it."/>
+            <TextBlock x:Name="LastBackupText" Margin="0,8,0,0" FontSize="13" FontWeight="SemiBold"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Border Padding="20,16" CornerRadius="8" BorderThickness="1" VerticalAlignment="Top"
+                Background="{DynamicResource Brush.SurfaceBackground}" BorderBrush="{DynamicResource Brush.Border}">
+            <StackPanel>
+                <TextBlock Text="Create a backup" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}"/>
+                <TextBlock Text="Folder" Style="{DynamicResource Text.Label}"/>
+                <DockPanel>
+                    <Button x:Name="FolderButton" DockPanel.Dock="Right" Content="Change..." Style="{DynamicResource Button.Subtle}" Margin="6,0,0,0"/>
+                    <TextBlock x:Name="FolderText" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="12"
+                               Foreground="{DynamicResource Brush.TextSecondary}"/>
+                </DockPanel>
+
+                <RadioButton x:Name="UseMasterRadio" GroupName="BackupPw" IsChecked="True" Margin="0,14,0,0"
+                             Content="Protect it with my master password" Foreground="{DynamicResource Brush.TextPrimary}"/>
+                <RadioButton x:Name="UseSeparateRadio" GroupName="BackupPw" Margin="0,6,0,0"
+                             Content="Use a separate backup password" Foreground="{DynamicResource Brush.TextPrimary}"/>
+
+                <TextBlock x:Name="PwLabel" Text="Master password" Style="{DynamicResource Text.Label}"/>
+                <PasswordBox x:Name="PwBox" Style="{DynamicResource Input.Password}" AutomationProperties.Name="Backup password"/>
+                <StackPanel x:Name="SeparatePanel" Visibility="Collapsed">
+                    <TextBlock x:Name="StrengthText" FontSize="12" Margin="0,4,0,0" Foreground="{DynamicResource Brush.TextSecondary}"/>
+                    <TextBlock Text="Confirm backup password" Style="{DynamicResource Text.Label}"/>
+                    <PasswordBox x:Name="ConfirmBox" Style="{DynamicResource Input.Password}" AutomationProperties.Name="Confirm backup password"/>
+                </StackPanel>
+                <TextBlock x:Name="PwHint" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}"
+                           Text="If you change your master password later, this backup still opens with the password it was made with."/>
+
+                <TextBlock x:Name="BackupMessage" Margin="0,10,0,0" TextWrapping="Wrap" FontSize="13"/>
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <Button x:Name="BackupButton" Content="Back up now" Style="{DynamicResource Button.Primary}" Padding="14,8"/>
+                    <Button x:Name="BackupAsButton" Content="Save as..." Style="{DynamicResource Button.Subtle}" Margin="8,0,0,0"
+                            ToolTip="Choose the file name and location (for example a USB drive)"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        </ScrollViewer>
+
+        <DockPanel Grid.Row="1" Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Text="Backups in this folder" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"
+                       Foreground="{DynamicResource Brush.TextPrimary}"/>
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                <Button x:Name="VerifyButton" Content="Verify..." Style="{DynamicResource Button.Secondary}" IsEnabled="False" Margin="0,0,8,6"
+                        ToolTip="Check that the selected backup opens and every entry is intact, without restoring"/>
+                <Button x:Name="RestoreButton" Content="Restore..." Style="{DynamicResource Button.Secondary}" IsEnabled="False" Margin="0,0,8,6"/>
+                <Button x:Name="OpenFileButton" Content="Restore from another file..." Style="{DynamicResource Button.Subtle}" Margin="0,0,8,6"/>
+                <Button x:Name="RefreshButton" Content="Refresh" Style="{DynamicResource Button.Subtle}" Margin="0,0,8,6"/>
+            </WrapPanel>
+            <Grid>
+                <ListView x:Name="BackupList" Style="{DynamicResource List.Surface}" SelectionMode="Single" AutomationProperties.Name="Backups">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Created" Width="150" DisplayMemberBinding="{Binding Created}"/>
+                            <GridViewColumn Header="File" Width="250" DisplayMemberBinding="{Binding Name}"/>
+                            <GridViewColumn Header="Size (KiB)" Width="80" DisplayMemberBinding="{Binding SizeKiB}"/>
+                            <GridViewColumn Header="" Width="110" DisplayMemberBinding="{Binding Note}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <TextBlock x:Name="NoBackupsText" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Style="{DynamicResource Text.Body}" Text="No backups in this folder yet."/>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</UserControl>

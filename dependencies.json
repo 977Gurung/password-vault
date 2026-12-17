@@ -1,0 +1,29 @@
+{
+  "comment": "Top-level third-party packages. Transitive packages are resolved from each .nuspec and pinned with SHA-512 in dependencies.lock.json.",
+  "packages": [
+    {
+      "id": "Microsoft.Data.Sqlite",
+      "version": "10.0.11"
+    },
+    {
+      "id": "libsodium",
+      "version": "1.0.20.1"
+    }
+  ],
+  "targetFrameworks": [
+    "net10.0",
+    "net9.0",
+    "net8.0",
+    "net7.0",
+    "net6.0",
+    "netcoreapp3.1",
+    "netstandard2.1",
+    "netstandard2.0"
+  ],
+  "frameworkProvided": [
+    "System.",
+    "Microsoft.NETCore.",
+    "NETStandard.Library",
+    "Microsoft.Bcl."
+  ]
+}

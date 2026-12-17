@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Light theme. Every key here must also exist in Dark.xaml (checked by tests). -->
+    <SolidColorBrush x:Key="Brush.WindowBackground"   Color="#FFF5F6F8"/>
+    <SolidColorBrush x:Key="Brush.SidebarBackground"  Color="#FFEBEDF1"/>
+    <SolidColorBrush x:Key="Brush.SurfaceBackground"  Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.SurfaceRaised"      Color="#FFF9FAFB"/>
+    <SolidColorBrush x:Key="Brush.Border"             Color="#FFD5D9E0"/>
+    <SolidColorBrush x:Key="Brush.TextPrimary"        Color="#FF1B1F27"/>
+    <SolidColorBrush x:Key="Brush.TextSecondary"      Color="#FF5D6573"/>
+    <SolidColorBrush x:Key="Brush.Accent"             Color="#FF1F6FEB"/>
+    <SolidColorBrush x:Key="Brush.AccentText"         Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.NavHover"           Color="#FFDFE3E9"/>
+    <SolidColorBrush x:Key="Brush.NavSelected"        Color="#FFD3E2FB"/>
+    <SolidColorBrush x:Key="Brush.Warning"            Color="#FFB7791F"/>
+    <SolidColorBrush x:Key="Brush.InputBackground"    Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.Danger"             Color="#FFC62828"/>
+    <SolidColorBrush x:Key="Brush.Success"            Color="#FF1E8E5A"/>
+</ResourceDictionary>

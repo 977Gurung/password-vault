@@ -1,0 +1,82 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Settings page. Code-behind: src/UI/SettingsPage.psm1. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{DynamicResource Text.PageTitle}"/>
+
+            <!-- Security: stored inside the vault and covered by its integrity record -->
+            <Border Padding="20,16" CornerRadius="8" BorderThickness="1" Margin="0,14,0,0"
+                    Background="{DynamicResource Brush.SurfaceBackground}" BorderBrush="{DynamicResource Brush.Border}">
+                <StackPanel>
+                    <TextBlock Text="Security" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}"/>
+                    <TextBlock Text="Stored inside the vault, so editing files can't weaken them." FontSize="12" Margin="0,2,0,0"
+                               Foreground="{DynamicResource Brush.TextSecondary}"/>
+
+                    <TextBlock Text="Lock after this many minutes without activity (1 to 1440)" Style="{DynamicResource Text.Label}"/>
+                    <TextBox x:Name="AutoLockBox" Style="{DynamicResource Input.Text}" Width="120" HorizontalAlignment="Left" MaxLength="4"
+                             AutomationProperties.Name="Auto-lock minutes"/>
+                    <CheckBox x:Name="LockOnMinimizeCheck" Content="Lock when the window is minimised" Margin="0,10,0,0"
+                              Foreground="{DynamicResource Brush.TextPrimary}"/>
+                    <TextBlock Text="The vault also locks when Windows locks, signs out, disconnects or goes to sleep." FontSize="12" Margin="0,4,0,0"
+                               TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}"/>
+
+                    <CheckBox x:Name="ClipboardEnabledCheck" Content="Allow copying to the clipboard" Margin="0,14,0,0"
+                              Foreground="{DynamicResource Brush.TextPrimary}"/>
+                    <TextBlock Text="Clear the clipboard after this many seconds (5 to 300)" Style="{DynamicResource Text.Label}"/>
+                    <TextBox x:Name="ClipboardSecondsBox" Style="{DynamicResource Input.Text}" Width="120" HorizontalAlignment="Left" MaxLength="3"
+                             AutomationProperties.Name="Clipboard clear seconds"/>
+                    <TextBlock Text="Copied values are kept out of clipboard history (Win+V) and cloud clipboard sync. Other programs can still read the clipboard while a value is on it."
+                               FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}"/>
+
+                    <CheckBox x:Name="CaptureCheck" Content="Hide this window from screenshots and screen sharing" Margin="0,14,0,0"
+                              Foreground="{DynamicResource Brush.TextPrimary}"/>
+
+                    <TextBlock Text="Failed unlock attempts before the app closes (0 = never; delays always apply)" Style="{DynamicResource Text.Label}"/>
+                    <TextBox x:Name="MaxAttemptsBox" Style="{DynamicResource Input.Text}" Width="120" HorizontalAlignment="Left" MaxLength="3"
+                             AutomationProperties.Name="Maximum failed attempts"/>
+
+                    <TextBlock x:Name="SecurityMessage" Margin="0,10,0,0" TextWrapping="Wrap" FontSize="13"/>
+                    <Button x:Name="SaveSecurityButton" Content="Save security settings" Style="{DynamicResource Button.Primary}"
+                            Padding="14,8" Margin="0,12,0,0" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Appearance: per-user file settings -->
+            <Border Padding="20,16" CornerRadius="8" BorderThickness="1" Margin="0,14,0,0"
+                    Background="{DynamicResource Brush.SurfaceBackground}" BorderBrush="{DynamicResource Brush.Border}">
+                <StackPanel>
+                    <TextBlock Text="Appearance" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}"/>
+                    <TextBlock Text="Theme" Style="{DynamicResource Text.Label}"/>
+                    <ComboBox x:Name="ThemeBox" Width="220" HorizontalAlignment="Left" AutomationProperties.Name="Theme"/>
+                    <TextBlock Text="Page to open after unlocking" Style="{DynamicResource Text.Label}"/>
+                    <ComboBox x:Name="StartPageBox" Width="220" HorizontalAlignment="Left" AutomationProperties.Name="Start page"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Master password -->
+            <Border Padding="20,16" CornerRadius="8" BorderThickness="1" Margin="0,14,0,0"
+                    Background="{DynamicResource Brush.SurfaceBackground}" BorderBrush="{DynamicResource Brush.Border}">
+                <StackPanel>
+                    <TextBlock Text="Change master password" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}"/>
+                    <TextBlock Text="There is no recovery. If you forget the new password, the vault can't be opened." FontSize="12" Margin="0,2,0,0"
+                               TextWrapping="Wrap" Foreground="{DynamicResource Brush.Warning}"/>
+                    <TextBlock Text="Current master password" Style="{DynamicResource Text.Label}"/>
+                    <PasswordBox x:Name="CurrentPwBox" Style="{DynamicResource Input.Password}" Width="360" HorizontalAlignment="Left"
+                                 AutomationProperties.Name="Current master password"/>
+                    <TextBlock Text="New master password (at least 12 characters)" Style="{DynamicResource Text.Label}"/>
+                    <PasswordBox x:Name="NewPwBox" Style="{DynamicResource Input.Password}" Width="360" HorizontalAlignment="Left"
+                                 AutomationProperties.Name="New master password"/>
+                    <ProgressBar x:Name="NewPwStrength" Width="360" Height="4" HorizontalAlignment="Left" Margin="0,6,0,0" Minimum="0" Maximum="4" Value="0"/>
+                    <TextBlock x:Name="NewPwStrengthText" FontSize="12" Margin="0,4,0,0" Foreground="{DynamicResource Brush.TextSecondary}"/>
+                    <TextBlock Text="Confirm new master password" Style="{DynamicResource Text.Label}"/>
+                    <PasswordBox x:Name="ConfirmPwBox" Style="{DynamicResource Input.Password}" Width="360" HorizontalAlignment="Left"
+                                 AutomationProperties.Name="Confirm new master password"/>
+                    <TextBlock x:Name="PasswordMessage" Margin="0,10,0,0" TextWrapping="Wrap" FontSize="13"/>
+                    <Button x:Name="ChangePwButton" Content="Change master password" Style="{DynamicResource Button.Primary}"
+                            Padding="14,8" Margin="0,12,0,0" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

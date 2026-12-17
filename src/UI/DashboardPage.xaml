@@ -1,0 +1,97 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Dashboard. Code-behind: src/UI/DashboardPage.psm1. Never shows passwords. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="1100" HorizontalAlignment="Stretch">
+            <TextBlock Text="Dashboard" Style="{DynamicResource Text.PageTitle}"/>
+            <TextBlock x:Name="GreetingText" Style="{DynamicResource Text.Body}"/>
+
+            <!-- Totals -->
+            <WrapPanel Margin="0,16,0,4">
+                <Button x:Name="TileCredentials" Style="{DynamicResource Button.Tile}" ToolTip="Open All Credentials">
+                    <StackPanel><TextBlock x:Name="CountCredentials" Text="0" Style="{DynamicResource Text.TileValue}"/><TextBlock Text="Credentials" Style="{DynamicResource Text.TileLabel}"/></StackPanel>
+                </Button>
+                <Button x:Name="TileFavorites" Style="{DynamicResource Button.Tile}" ToolTip="Open Favorites">
+                    <StackPanel><TextBlock x:Name="CountFavorites" Text="0" Style="{DynamicResource Text.TileValue}"/><TextBlock Text="Favourites" Style="{DynamicResource Text.TileLabel}"/></StackPanel>
+                </Button>
+                <Button x:Name="TileCategories" Style="{DynamicResource Button.Tile}" ToolTip="Open Categories">
+                    <StackPanel><TextBlock x:Name="CountCategories" Text="0" Style="{DynamicResource Text.TileValue}"/><TextBlock Text="Categories" Style="{DynamicResource Text.TileLabel}"/></StackPanel>
+                </Button>
+                <Button x:Name="TileHealth" Style="{DynamicResource Button.Tile}" ToolTip="Open Password Health">
+                    <StackPanel><TextBlock x:Name="CountAttention" Text="0" Style="{DynamicResource Text.TileValue}"/><TextBlock Text="Need attention" Style="{DynamicResource Text.TileLabel}"/></StackPanel>
+                </Button>
+            </WrapPanel>
+
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" MinWidth="300"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="2*" MinWidth="220"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{DynamicResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Security status" Style="{DynamicResource Text.CardTitle}"/>
+                        <StackPanel x:Name="StatusPanel" Margin="0,8,0,0" AutomationProperties.Name="Security status"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{DynamicResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Quick actions" Style="{DynamicResource Text.CardTitle}"/>
+                        <Button x:Name="ActionNew" Style="{DynamicResource Button.Subtle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,8,0,2" ToolTip="Ctrl+N">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE710;" FontFamily="{DynamicResource Font.Icons}" Width="22"/><TextBlock Text="New credential"/></StackPanel>
+                        </Button>
+                        <Button x:Name="ActionGenerate" Style="{DynamicResource Button.Subtle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72C;" FontFamily="{DynamicResource Font.Icons}" Width="22"/><TextBlock Text="Generate a password"/></StackPanel>
+                        </Button>
+                        <Button x:Name="ActionBackup" Style="{DynamicResource Button.Subtle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE81C;" FontFamily="{DynamicResource Font.Icons}" Width="22"/><TextBlock Text="Back up the vault"/></StackPanel>
+                        </Button>
+                        <Button x:Name="ActionHealth" Style="{DynamicResource Button.Subtle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" FontFamily="{DynamicResource Font.Icons}" Width="22"/><TextBlock Text="Check password health"/></StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="260"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*" MinWidth="260"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{DynamicResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Recently changed" Style="{DynamicResource Text.CardTitle}"/>
+                        <ListBox x:Name="RecentList" Style="{DynamicResource List.Compact}" AutomationProperties.Name="Recently changed credentials">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Subtitle}" FontSize="12" Opacity="0.75" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="RecentEmpty" Text="Nothing yet. Add your first credential with Ctrl+N." Style="{DynamicResource Text.Body}" Visibility="Collapsed" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{DynamicResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Favourites" Style="{DynamicResource Text.CardTitle}"/>
+                        <ListBox x:Name="FavoriteList" Style="{DynamicResource List.Compact}" AutomationProperties.Name="Favourite credentials">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Subtitle}" FontSize="12" Opacity="0.75" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="FavoriteEmpty" Text="Mark entries as favourites to see them here." Style="{DynamicResource Text.Body}" Visibility="Collapsed" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

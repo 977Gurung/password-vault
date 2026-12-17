@@ -1,0 +1,136 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- All Credentials / Favorites page. Code-behind: src/UI/VaultPage.psm1. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="320"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="360"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Toolbar -->
+        <DockPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,14" LastChildFill="False">
+            <TextBlock x:Name="PageTitle" DockPanel.Dock="Left" Text="All Credentials" Style="{DynamicResource Text.PageTitle}" Margin="0,0,20,0" VerticalAlignment="Center"/>
+            <Button x:Name="NewButton" DockPanel.Dock="Right" Style="{DynamicResource Button.Primary}" Padding="16,8"
+                    ToolTip="New credential (Ctrl+N)" AutomationProperties.Name="New credential">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE710;" FontFamily="{DynamicResource Font.Icons}" VerticalAlignment="Center"/>
+                    <TextBlock Text="New" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <ComboBox x:Name="SortBox" DockPanel.Dock="Right" Width="170" Margin="0,0,12,0" VerticalAlignment="Center"
+                      AutomationProperties.Name="Sort by"/>
+            <ComboBox x:Name="CategoryFilter" DockPanel.Dock="Right" Width="190" Margin="0,0,12,0" VerticalAlignment="Center"
+                      DisplayMemberPath="Name" AutomationProperties.Name="Filter by category"/>
+        </DockPanel>
+
+        <!-- List -->
+        <Grid Grid.Row="1" Grid.Column="0">
+            <ListView x:Name="CredentialList" Style="{DynamicResource List.Surface}" SelectionMode="Single"
+                      AutomationProperties.Name="Credentials">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="" Width="34">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding FavoriteGlyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                               Foreground="#FFE0A33A" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Title" Width="230" DisplayMemberBinding="{Binding Title}"/>
+                        <GridViewColumn Header="Username" Width="190" DisplayMemberBinding="{Binding Username}"/>
+                        <GridViewColumn Header="Category" Width="120" DisplayMemberBinding="{Binding Category}"/>
+                        <GridViewColumn Header="Type" Width="150" DisplayMemberBinding="{Binding TypeLabel}"/>
+                        <GridViewColumn Header="Modified" Width="130" DisplayMemberBinding="{Binding Modified}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                       Style="{DynamicResource Text.Body}" Visibility="Collapsed" MaxWidth="340"/>
+        </Grid>
+
+        <!-- Details -->
+        <Border Grid.Row="1" Grid.Column="2" Padding="20,16" CornerRadius="8" BorderThickness="1"
+                Background="{DynamicResource Brush.SurfaceBackground}" BorderBrush="{DynamicResource Brush.Border}">
+            <Grid>
+                <TextBlock x:Name="NoSelectionText" Text="Select a credential to see its details."
+                           Style="{DynamicResource Text.Body}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <ScrollViewer x:Name="DetailsPanel" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock x:Name="DetailTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource Brush.TextPrimary}"/>
+                        <TextBlock x:Name="DetailType" FontSize="12" Margin="0,2,0,0" Foreground="{DynamicResource Brush.TextSecondary}"/>
+
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button x:Name="EditButton" Style="{DynamicResource Button.Subtle}" ToolTip="Edit (Enter)" Margin="0,0,4,4">
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE70F;" FontFamily="{DynamicResource Font.Icons}"/><TextBlock Text="Edit" Margin="6,0,0,0"/></StackPanel>
+                            </Button>
+                            <Button x:Name="FavoriteButton" Style="{DynamicResource Button.Subtle}" Margin="0,0,4,4">
+                                <StackPanel Orientation="Horizontal"><TextBlock x:Name="FavoriteGlyph" Text="&#xE734;" FontFamily="{DynamicResource Font.Icons}"/><TextBlock x:Name="FavoriteLabel" Text="Favourite" Margin="6,0,0,0"/></StackPanel>
+                            </Button>
+                            <Button x:Name="DuplicateButton" Style="{DynamicResource Button.Subtle}" ToolTip="Duplicate (Ctrl+D)" Margin="0,0,4,4">
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8C8;" FontFamily="{DynamicResource Font.Icons}"/><TextBlock Text="Duplicate" Margin="6,0,0,0"/></StackPanel>
+                            </Button>
+                            <Button x:Name="DeleteButton" Style="{DynamicResource Button.Subtle}" ToolTip="Delete (Del)" Margin="0,0,4,4">
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE74D;" FontFamily="{DynamicResource Font.Icons}" Foreground="{DynamicResource Brush.Danger}"/><TextBlock Text="Delete" Margin="6,0,0,0"/></StackPanel>
+                            </Button>
+                        </WrapPanel>
+
+                        <TextBlock Text="Username" Style="{DynamicResource Text.FieldLabel}"/>
+                        <TextBlock x:Name="DetailUsername" Style="{DynamicResource Text.FieldValue}"/>
+
+                        <TextBlock Text="Password" Style="{DynamicResource Text.FieldLabel}"/>
+                        <DockPanel>
+                            <Button x:Name="RevealPasswordButton" DockPanel.Dock="Right" Style="{DynamicResource Button.Subtle}" Padding="8,4"
+                                    ToolTip="Show the password for 15 seconds" AutomationProperties.Name="Show password">
+                                <TextBlock x:Name="RevealPasswordGlyph" Text="&#xE7B3;" FontFamily="{DynamicResource Font.Icons}"/>
+                            </Button>
+                            <TextBlock x:Name="DetailPassword" Text="••••••••••" FontFamily="Consolas" Style="{DynamicResource Text.FieldValue}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <WrapPanel Margin="0,6,0,0">
+                            <Button x:Name="CopyUsernameButton" Style="{DynamicResource Button.Subtle}" ToolTip="Copy username (Ctrl+B)" Margin="0,0,4,4">
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE77B;" FontFamily="{DynamicResource Font.Icons}"/><TextBlock Text="Copy username" Margin="6,0,0,0"/></StackPanel>
+                            </Button>
+                            <Button x:Name="CopyPasswordButton" Style="{DynamicResource Button.Subtle}" ToolTip="Copy password (Ctrl+C)" Margin="0,0,4,4">
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8C8;" FontFamily="{DynamicResource Font.Icons}"/><TextBlock Text="Copy password" Margin="6,0,0,0"/></StackPanel>
+                            </Button>
+                        </WrapPanel>
+                        <TextBlock x:Name="CopyHint" FontSize="11" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap"/>
+
+                        <TextBlock Text="Website" Style="{DynamicResource Text.FieldLabel}"/>
+                        <TextBlock x:Name="DetailUrl" Style="{DynamicResource Text.FieldValue}"/>
+                        <TextBlock x:Name="DetailUrlLinkBlock" Style="{DynamicResource Text.FieldValue}" Visibility="Collapsed">
+                            <Hyperlink x:Name="DetailUrlLink" Foreground="{DynamicResource Brush.Accent}" AutomationProperties.Name="Open website">
+                                <Run x:Name="DetailUrlLinkText"/>
+                            </Hyperlink>
+                        </TextBlock>
+
+                        <TextBlock Text="Category" Style="{DynamicResource Text.FieldLabel}"/>
+                        <TextBlock x:Name="DetailCategory" Style="{DynamicResource Text.FieldValue}"/>
+
+                        <TextBlock Text="Tags" Style="{DynamicResource Text.FieldLabel}"/>
+                        <TextBlock x:Name="DetailTags" Style="{DynamicResource Text.FieldValue}"/>
+
+                        <TextBlock Text="Description" Style="{DynamicResource Text.FieldLabel}"/>
+                        <TextBlock x:Name="DetailDescription" Style="{DynamicResource Text.FieldValue}"/>
+
+                        <TextBlock x:Name="DetailFieldsLabel" Text="Custom fields" Style="{DynamicResource Text.FieldLabel}"/>
+                        <TextBlock x:Name="DetailFields" Style="{DynamicResource Text.FieldValue}"/>
+
+                        <Button x:Name="ShowNotesButton" Style="{DynamicResource Button.Subtle}" Margin="0,14,0,0" Padding="0,4" HorizontalAlignment="Left"
+                                Content="Show notes and protected fields"/>
+                        <TextBlock x:Name="DetailNotes" Style="{DynamicResource Text.FieldValue}" Visibility="Collapsed" FontFamily="Consolas" FontSize="13"/>
+
+                        <TextBlock x:Name="DetailDates" FontSize="11" Margin="0,18,0,0" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource Brush.TextSecondary}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

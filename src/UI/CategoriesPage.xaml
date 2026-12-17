@@ -1,0 +1,51 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Categories page. Code-behind: src/UI/CategoriesPage.psm1. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="320"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,14">
+            <TextBlock Text="Categories" Style="{DynamicResource Text.PageTitle}"/>
+            <TextBlock Style="{DynamicResource Text.Body}"
+                       Text="Category names are stored encrypted. Deleting a category keeps its credentials; they just become uncategorised."/>
+        </StackPanel>
+
+        <ListView x:Name="CategoryList" Grid.Row="1" Grid.Column="0" Style="{DynamicResource List.Surface}" SelectionMode="Single"
+                  AutomationProperties.Name="Categories">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Name" Width="200" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Credentials" Width="100" DisplayMemberBinding="{Binding Count}"/>
+                    <GridViewColumn Header="Description" Width="300" DisplayMemberBinding="{Binding Description}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Border Grid.Row="1" Grid.Column="2" Padding="20,16" CornerRadius="8" BorderThickness="1" VerticalAlignment="Top"
+                Background="{DynamicResource Brush.SurfaceBackground}" BorderBrush="{DynamicResource Brush.Border}">
+            <StackPanel>
+                <TextBlock x:Name="FormTitle" Text="New category" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}"/>
+                <TextBlock Text="Name" Style="{DynamicResource Text.Label}"/>
+                <TextBox x:Name="NameBox" Style="{DynamicResource Input.Text}" MaxLength="60" AutomationProperties.Name="Category name"/>
+                <TextBlock Text="Description" Style="{DynamicResource Text.Label}"/>
+                <TextBox x:Name="DescriptionBox" Style="{DynamicResource Input.Text}" MaxLength="500" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="60"
+                         VerticalContentAlignment="Top" AutomationProperties.Name="Category description"/>
+                <TextBlock x:Name="FormError" Margin="0,10,0,0" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Brush.Danger}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button x:Name="SaveButton" Content="Add category" Style="{DynamicResource Button.Primary}" Padding="14,8"/>
+                    <Button x:Name="ClearButton" Content="New" Style="{DynamicResource Button.Subtle}" Margin="8,0,0,0"/>
+                    <Button x:Name="DeleteButton" Content="Delete" Style="{DynamicResource Button.Subtle}" Margin="8,0,0,0" IsEnabled="False"
+                            Foreground="{DynamicResource Brush.Danger}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

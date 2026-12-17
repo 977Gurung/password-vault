@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "ui": {
+    "theme": "Dark",
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "startPage": "Dashboard"
+  },
+  "logging": {
+    "level": "Information",
+    "retentionDays": 7
+  },
+  "security": {
+    "autoLockMinutes": 5,
+    "clipboardClearSeconds": 30,
+    "clipboardEnabled": true,
+    "lockOnMinimize": false,
+    "maxFailedAttempts": 10,
+    "screenCaptureProtection": false
+  }
+}
